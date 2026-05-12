@@ -1952,6 +1952,7 @@
       "cert_imported": "Certifikát byl importován do úložiště S/MIME",
       "cert_import_failed": "Import certifikátu selhal",
       "no_contact_selected": "Vyberte kontakt pro zobrazení podrobností",
+      "use_as_my_avatar": "Use as my avatar",
       "compose_email": "Napsat e-mail",
       "copy_email": "Kopírovat e-mail",
       "copy_phone": "Kopírovat telefon",

@@ -1952,6 +1952,7 @@
       "cert_imported": "인증서가 S/MIME 저장소에 추가되었어요",
       "cert_import_failed": "인증서를 가져오지 못했어요",
       "no_contact_selected": "세부 정보를 보려면 연락처를 선택해 주세요",
+      "use_as_my_avatar": "Use as my avatar",
       "compose_email": "메일 쓰기",
       "copy_email": "이메일 복사",
       "copy_phone": "전화번호 복사",

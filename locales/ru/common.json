@@ -1952,6 +1952,7 @@
       "cert_imported": "Сертификат импортирован в хранилище S/MIME",
       "cert_import_failed": "Не удалось импортировать сертификат",
       "no_contact_selected": "Выберите контакт для просмотра деталей",
+      "use_as_my_avatar": "Use as my avatar",
       "compose_email": "Написать письмо",
       "copy_email": "Скопировать email",
       "copy_phone": "Скопировать номер телефона",

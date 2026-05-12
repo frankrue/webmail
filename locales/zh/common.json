@@ -1952,6 +1952,7 @@
       "cert_imported": "证书导入到 S/MIME 存储",
       "cert_import_failed": "导入证书失败",
       "no_contact_selected": "选择联系人以查看详细信息",
+      "use_as_my_avatar": "Use as my avatar",
       "compose_email": "撰写邮件",
       "copy_email": "复制邮箱地址",
       "copy_phone": "复制电话号码",

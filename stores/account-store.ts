@@ -30,6 +30,12 @@ export interface AccountEntry {
   errorMessage?: string;
   /** Whether this is the default account (loaded on app start) */
   isDefault: boolean;
+  /**
+   * Optional ID of a CardDAV ContactCard to use as the account avatar source.
+   * When set, the contact's photo URI (if any) is displayed instead of the
+   * generated color/initials avatar.
+   */
+  contactCardId?: string;
 }
 
 interface AccountState {
@@ -47,6 +53,8 @@ interface AccountState {
   getAccountById: (accountId: string) => AccountEntry | undefined;
   getNextCookieSlot: () => number;
   hasAccount: (username: string, serverUrl: string) => boolean;
+  /** Link or unlink a CardDAV contact card as the account avatar source. */
+  setAccountContactCard: (accountId: string, contactCardId: string | undefined) => void;
 }
 
 export const useAccountStore = create<AccountState>()(
@@ -187,6 +195,14 @@ export const useAccountStore = create<AccountState>()(
       hasAccount: (username, serverUrl) => {
         const id = generateAccountId(username, serverUrl);
         return get().accounts.some((a) => a.id === id);
+      },
+
+      setAccountContactCard: (accountId, contactCardId) => {
+        set((s) => ({
+          accounts: s.accounts.map((a) =>
+            a.id === accountId ? { ...a, contactCardId } : a
+          ),
+        }));
       },
     }),
     {

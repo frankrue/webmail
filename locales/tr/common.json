@@ -1952,6 +1952,7 @@
       "cert_imported": "Sertifika S/MIME deposuna aktarıldı",
       "cert_import_failed": "Sertifika içe aktarılamadı",
       "no_contact_selected": "Ayrıntıları görüntülemek için bir kişi seçin",
+      "use_as_my_avatar": "Use as my avatar",
       "compose_email": "E-posta oluştur",
       "copy_email": "E-postayı kopyala",
       "copy_phone": "Telefon numarasını kopyala",

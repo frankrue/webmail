@@ -1952,6 +1952,7 @@
       "cert_imported": "Certificate imported to S/MIME store",
       "cert_import_failed": "Failed to import certificate",
       "no_contact_selected": "Select a contact to view details",
+      "use_as_my_avatar": "Use as my avatar",
       "compose_email": "Compose email",
       "copy_email": "Copy email",
       "copy_phone": "Copy phone number",

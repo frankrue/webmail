@@ -9,6 +9,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { getInitials, getMaxAccounts } from "@/lib/account-utils";
 import { cn } from "@/lib/utils";
 import { useRouter } from "@/i18n/navigation";
+import { useContactStore, getContactPhotoUri } from "@/stores/contact-store";
 
 interface AccountSwitcherProps {
   /** "rail" = small avatar only (NavigationRail), "expanded" = avatar + name + email (Sidebar) */
@@ -20,13 +21,34 @@ function AccountAvatar({ account, size = "sm" }: { account: AccountEntry; size?:
   const initials = getInitials(account.displayName || account.label, account.email || account.username);
   const sizeClasses = size === "sm" ? "w-8 h-8 text-xs" : "w-9 h-9 text-sm";
 
+  // Resolve contact photo from the linked CardDAV contact (if any)
+  const contacts = useContactStore((s) => s.contacts);
+  const [imgError, setImgError] = useState(false);
+  const contactPhotoUri = account.contactCardId
+    ? (() => {
+        const contact = contacts.find((c) => c.id === account.contactCardId);
+        return contact ? getContactPhotoUri(contact) : undefined;
+      })()
+    : undefined;
+
+  const showPhoto = !!contactPhotoUri && !imgError;
+
   return (
     <div
-      className={cn("rounded-full flex items-center justify-center text-white font-medium flex-shrink-0", sizeClasses)}
-      style={{ backgroundColor: account.avatarColor }}
+      className={cn("rounded-full flex items-center justify-center text-white font-medium flex-shrink-0 overflow-hidden", sizeClasses)}
+      style={{ backgroundColor: showPhoto ? undefined : account.avatarColor }}
       title={account.label}
     >
-      {initials}
+      {showPhoto ? (
+        <img
+          src={contactPhotoUri}
+          alt=""
+          className="w-full h-full object-cover"
+          onError={() => setImgError(true)}
+        />
+      ) : (
+        initials
+      )}
     </div>
   );
 }

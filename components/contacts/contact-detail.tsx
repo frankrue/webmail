@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ContactCard, AnniversaryDate, PartialDate } from "@/lib/jmap/types";
 import { getContactDisplayName, getContactPrimaryEmail, getContactPhotoUri } from "@/stores/contact-store";
+import { useAccountStore } from "@/stores/account-store";
+import { useAuthStore } from "@/stores/auth-store";
 import { ContactActivity } from "./contact-activity";
 import { useSmimeStore } from "@/stores/smime-store";
 import { parseCertificatePemOrDer, extractCertificateInfo } from "@/lib/smime/certificate-utils";
@@ -119,6 +121,12 @@ export function ContactDetail({ contact, onEdit, onDelete, onAddToGroup, onDupli
   const t = useTranslations("contacts");
   const smimeStore = useSmimeStore();
   const [parsedCerts, setParsedCerts] = useState<Map<number, CertificateInfo>>(new Map());
+
+  const setAccountContactCard = useAccountStore((s) => s.setAccountContactCard);
+  const activeAccountId = useAuthStore((s) => s.activeAccountId);
+  const accounts = useAccountStore((s) => s.accounts);
+  const activeAccount = accounts.find((a) => a.id === activeAccountId);
+  const isLinkedToActive = !!(activeAccountId && activeAccount?.contactCardId === contact?.id);
 
   const cryptoKeys = contact?.cryptoKeys ? Object.values(contact.cryptoKeys) : [];
 
@@ -260,6 +268,21 @@ export function ContactDetail({ contact, onEdit, onDelete, onAddToGroup, onDupli
             </div>
           </div>
           <div className="flex gap-2 flex-shrink-0 flex-wrap">
+            {activeAccountId && (
+              <Button
+                variant={isLinkedToActive ? "default" : "outline"}
+                size="sm"
+                onClick={() => {
+                  if (!activeAccountId || !contact) return;
+                  setAccountContactCard(activeAccountId, isLinkedToActive ? undefined : contact.id);
+                }}
+                title={t("detail.use_as_my_avatar")}
+                className="touch-manipulation"
+              >
+                <UserCircle className="w-4 h-4 mr-1" />
+                {t("detail.use_as_my_avatar")}
+              </Button>
+            )}
             {email && (
               <a
                 href={`mailto:${email}`}
